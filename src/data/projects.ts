@@ -134,20 +134,35 @@ The adapter is a separate local process. It authenticates with an agent token, r
     accent2: '#ffd166',
     motif: 'matrix',
     repo: 'harshjha15335/ACTIVA',
-    stack: ['Python', 'PyTorch', 'FFmpeg', 'Jupyter'],
+    video: 'https://youtu.be/X3hYju0MdcA',
+    stack: ['Python', 'PyTorch', 'OpenCLIP', 'SlowFast', 'ActionFormer', 'FFmpeg', 'PyAV', 'Docker', 'pytest', 'GitHub Actions'],
     featured: true,
-    shots: [],
-    overview: `ACTIVA turns a first-person (egocentric) video into one JSON file. The file holds a label for the video such as cooking or skiing, every action found in it as verb, noun, time segment and confidence, and highlight segments that together stay within 15% of the video's length.
+    hero: './shots/activa-hero.jpg',
+    shots: [
+      { src: './shots/activa-cover.jpg', caption: 'Long video in, key moments out (frame from EPIC-KITCHENS-100)' },
+      { src: './shots/activa-problem.jpg', caption: 'One video in, a label, actions and highlights out' },
+      { src: './shots/activa-pipeline.jpg', caption: 'Two tracks feed one highlight selector' },
+      { src: './shots/activa-highlights.jpg', caption: 'Highlights chosen to cover different actions' },
+      { src: './shots/activa-engineering.jpg', caption: 'Built to finish every video' },
+      { src: './shots/activa-results.jpg', caption: 'Final run across all 187 videos' },
+    ],
+    overview: `Smart glasses record everything, and nobody wants to rewatch it. ACTIVA (Action Intelligence and Video Analysis) turns a long first-person video into one JSON file: what kind of video it is, every action in it as verb, noun, time segment and confidence, and the few highlights worth watching, together at most 15% of the video.
 
-It was built by Team LensLog for the Samsung PRISM XR Hackathon 2026.`,
-    technical: `Two branches read the same video. One samples frames at 2 fps and runs CLIP to get a zero-shot label and a per-frame importance score based on novelty. The other extracts SlowFast features at 30 fps and runs ActionFormer to detect verbs and nouns, which are paired and filtered with non-maximum suppression.
+It was built by Team LensLog from VIT Vellore for Track 04, Action-Aware Video Summarization, of the Samsung PRISM XR Hackathon 2026. The final run processed all 187 videos in the kit and produced 187 valid files with no fallbacks.
 
-The highlight selector then packs segments greedily, rewarding coverage of distinct actions and importance while staying inside the time budget.
+I owned integration and the demo: the entry point, stage orchestration and fallbacks, the output schema, video decoding, weight setup, Docker, and the full runs. Arham Jain built the action engine, Harsh Jha the perception stage and Anuj Deshpande the highlight selector.`,
+    technical: `Two tracks read the same video. One decodes frames at 2 fps and runs CLIP to get a zero-shot label and a novelty score for each frame. The other extracts SlowFast features at 30 fps and runs two ActionFormer models to find verbs and nouns, which are paired and filtered with non-maximum suppression.
 
-Labels, verbs and nouns come only from the organisers' class list; nothing is hardcoded.`,
-    architecture: `A single entry point, run.sh, takes an input video and an output path and never touches the network. Model files are downloaded once by a setup script that verifies every file by SHA-256.
+The highlight selector greedily packs non-overlapping clips of at least 4 s, rewarding distinct actions and novel moments until the 15% budget is spent. On 138 EPIC-KITCHENS validation videos, the highlights covered 32.56% of distinct actions at half overlap, against 19.91% for evenly spaced clips.
 
-Each stage has a fallback: if one fails, the pipeline logs it and still writes a valid file, because a missing file scores zero. A strict mode turns any fallback into a hard failure, which the team uses to verify releases.`,
+Action mAP from raw video was 18.11 for verbs, 14.73 for nouns and 13.74 for full actions. The video label was right on 26 of 31 sports videos outside the kit. These are our own measurements, not official scores, and highlight F1 against human labels was not measured.
+
+The full run also found problems that only real data shows. I made decoding skip the damaged H.264 packets in two published EPIC files and fixed an ffmpeg pipe hang. 461 tests cover the pipeline, using synthetic videos that are long, black, rotated, corrupt or audio-only.`,
+    architecture: `A single command, ./run.sh input.mp4 output.json, runs the whole pipeline and never touches the network. The model weights live in the repo as pieces under 100 MiB, and a one-time setup script joins them and verifies every file by SHA-256. It also runs in Docker with networking turned off.
+
+Each stage has a fallback: if one fails, the pipeline logs it and still writes a valid file, because a missing file scores zero. A strict mode turns any fallback into a hard failure, which we used to verify the final run. Each failure type has its own exit code.
+
+All 187 videos (56,094 s) took 6.9 hours on an RTX 4060 laptop, or 0.44 s per second of video. It also runs without a GPU, about 9 times slower. A sports label skips the action models, because they only know kitchen verbs and nouns.`,
   },
   {
     slug: 'lapbylap',

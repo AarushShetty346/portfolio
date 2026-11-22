@@ -64,15 +64,16 @@ export const experience: ExperienceItem[] = [
     org: 'Samsung PRISM XR Hackathon, Team LensLog',
     period: '2026',
     summary:
-      'A pipeline that takes a first-person video and writes one JSON file: what kind of video it is, every action found in it, and the highlight segments worth keeping.',
+      'A pipeline that takes a first-person video and writes one JSON file: what kind of video it is, every action found in it, and the highlights worth keeping. I owned integration and the demo.',
     points: [
-      'Labels the video zero-shot from CLIP features sampled at 2 frames per second.',
-      'Detects actions as verb, noun and time segment using SlowFast features and ActionFormer.',
-      'Picks highlights that cover many different actions while staying within 15% of the video\'s length.',
-      'Every stage has a fallback, so a valid output file is always written.',
+      'Built the entry point, stage orchestration, output schema and a fallback for every stage, so a valid file is always written.',
+      'Ran the final pipeline on all 187 videos (56,094 s) in 6.9 hours on an RTX 4060 laptop: 187 valid files, 0 fallbacks.',
+      'Made decoding survive real data by skipping damaged H.264 packets and fixing an ffmpeg pipe hang.',
+      'Packaged it to run offline, with SHA-256-verified model weights and a Docker image that runs with networking off.',
     ],
-    tags: ['Egocentric video', 'Action recognition'],
+    tags: ['Egocentric video', 'Integration', 'Pipelines'],
     project: 'activa',
+    links: [{ label: 'Demo video', href: 'https://youtu.be/X3hYju0MdcA' }],
   },
   {
     id: 'bolna',
