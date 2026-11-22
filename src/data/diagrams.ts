@@ -66,7 +66,7 @@ export const diagrams: Record<string, Diagram> = {
         link: 'segments',
       },
       { title: 'Selection', nodes: [{ label: 'Highlight selector', note: 'Greedy packing inside the time budget' }], link: 'writes' },
-      { title: 'Output', nodes: [{ label: 'Result file', note: 'Actions and highlights' }] },
+      { title: 'Output', nodes: [{ label: 'One JSON file', note: 'Label, actions and highlights' }] },
     ],
     foot: 'Runs fully offline. Every stage has a fallback, and model files are checked by SHA-256 at setup.',
   },
