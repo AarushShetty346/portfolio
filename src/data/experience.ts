@@ -104,22 +104,46 @@ export const experience: ExperienceItem[] = [
     tags: ['AI agents'],
   },
   {
+    id: 'mteb',
+    kind: 'Open source',
+    title: 'Contributor, MTEB',
+    org: 'embeddings-benchmark/mteb',
+    period: 'November 2026',
+    summary:
+      'MTEB is the benchmark used to compare text embedding models. I have 7 pull requests merged: 6 in the benchmark itself and 1 in its leaderboard site. Five of them fix bugs I found myself, each with regression tests.',
+    points: [
+      'Failed runs saved as finished (#5972): when a subtask failed, the aggregate result was cached with an empty score, so later runs skipped the work and reported no error. Failed aggregates are no longer saved, and cached empty scores are recomputed.',
+      'Runs that crashed (#5956): choosing evaluation splits replaced a task\'s splits instead of filtering them, so a task without that split stopped the whole run. 129 of 938 English tasks have no test split.',
+      'Wrong scores and ranks (#6001, #6007): a model\'s default run and its experiments overwrote each other\'s scores and shared one leaderboard rank. They are now scored and ranked separately.',
+      'Old results winning (#5977): version ranges could not be read, so a resumed result lost to any older single-version result. They are now compared by version.',
+      'Also fixed an embedding model that could not run on any transformers version (#5850), with identical embeddings before and after on a GPU run, and leaderboard share links that broke on LinkedIn (leaderboard-frontend #50).',
+    ],
+    tags: ['Python', 'Evaluation', 'Benchmarks', 'TypeScript'],
+    links: [
+      { label: 'Merged pull requests', href: 'https://github.com/embeddings-benchmark/mteb/pulls?q=is%3Apr+author%3AAarushShetty346+is%3Amerged' },
+      { label: 'Leaderboard #50', href: 'https://github.com/embeddings-benchmark/leaderboard-frontend/pull/50' },
+    ],
+  },
+  {
     id: 'checkstyle',
     kind: 'Open source',
     title: 'Contributor, Checkstyle',
     org: 'checkstyle/checkstyle',
     period: 'November 2026',
     summary:
-      'Checkstyle is a widely used Java static analysis tool. I have 12 pull requests merged by the lead maintainer, all on the test suite.',
+      'Checkstyle is a widely used Java static analysis tool. I have 12 pull requests merged by the lead maintainer, all on the test suite: 10 for the file-size issue and 2 for the XPath tests.',
     points: [
       'Brought 33 oversized test inputs under the project\'s 120-line limit by trimming or splitting them, keeping every expected violation.',
-      'Proved each change safe with mutation testing: zero surviving pitest mutants on every pull request.',
+      'Checked those changes with mutation testing: zero surviving pitest mutants on all 10 file-size pull requests (#11163).',
       'Migrated two XPath regression test classes to the inline-config test style.',
       'For the parser tests, checked that every syntax-tree node from the old inputs is still parsed after the split.',
     ],
     tags: ['Java', 'Testing', 'Mutation testing'],
     links: [
       { label: 'Merged pull requests', href: 'https://github.com/checkstyle/checkstyle/pulls?q=is%3Apr+author%3AAarushShetty346+is%3Amerged' },
+      // GitHub shows these two as closed: the maintainer merged them onto master by hand.
+      { label: '#22674 (merged by hand)', href: 'https://github.com/checkstyle/checkstyle/pull/22674' },
+      { label: '#22727 (merged by hand)', href: 'https://github.com/checkstyle/checkstyle/pull/22727' },
     ],
   },
 ]
