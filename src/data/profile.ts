@@ -26,7 +26,7 @@ export const profile = {
 
   /** About paragraphs. Leave empty to show the "write-up pending" slot. */
   bio: [
-    'I am a Computer Science student at VIT Vellore, graduating in 2028. I like building things end to end: the server, the interface, the tests and the deployment.',
+    'I am a Computer Science student at VIT Vellore, graduating in 2028. I like working on every part of a project: the server, the interface, the tests and the deployment.',
     'Most of what I have built sits in three areas: tools for AI agents and code (ASTFLOW, RelayRoom), voice products for India (Shikshak, ScamLingo), and software that makes data easy to explore (Lap by Lap, Compiler Visualizer).',
     'I care about measuring things properly. If I say something got faster or more accurate, there is a benchmark behind it. I also contribute to open source, with 19 pull requests merged: 12 in Checkstyle and 7 in MTEB, the embedding benchmark.',
     'I am looking for a software engineering internship for summer 2027.',

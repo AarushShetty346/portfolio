@@ -30,7 +30,7 @@ export const experience: ExperienceItem[] = [
     org: 'Applied Cloud Computing (ACC)',
     period: 'Summer 2025',
     summary:
-      'Built a Flutter mobile app end to end as the sole developer. I had never used Flutter or Dart before, so I learned both during the internship with mentorship from the ACC team.',
+      'Built a Flutter mobile app as the sole developer. I had never used Flutter or Dart before, so I learned both during the internship with mentorship from the ACC team.',
     points: [
       'Built the app: company profiles, closing-price history and a 30-day price projection for US stocks.',
       'Integrated 3 Financial Modeling Prep REST endpoints (company profile, historical prices, news sentiment) and Google sign-in through Firebase Authentication.',
