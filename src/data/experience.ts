@@ -104,14 +104,34 @@ export const experience: ExperienceItem[] = [
     tags: ['AI agents'],
   },
   {
+    id: 'wayang',
+    kind: 'Open source',
+    title: 'Contributor, Apache Wayang',
+    org: 'apache/wayang (Apache Software Foundation)',
+    period: 'December 2026',
+    summary:
+      'Apache Wayang is a cross-platform data processing system at the Apache Software Foundation. I tested its 1.2.0 release candidate on Windows, voted +1 (non-binding), and fixed a file-handle leak the release testing exposed. It is my first Apache merge.',
+    points: [
+      'Fixed a file-handle leak in the CSV source (#925): the file was closed only at end of file, so it stayed open when header validation failed or the stream was closed early. The release\'s own test failed on Windows, while Linux CI could not see it.',
+      'The reader is now closed on any error and when the stream is closed, with 2 regression tests that fail on the old code. I confirmed both the leak and the fix on Windows.',
+      'Approved and merged by a PMC member about a day after opening, with CI green on JDK 17 and 25.',
+    ],
+    tags: ['Java', 'Testing', 'Apache'],
+    links: [
+      { label: 'Pull request #925', href: 'https://github.com/apache/wayang/pull/925' },
+      { label: 'Issue #924', href: 'https://github.com/apache/wayang/issues/924' },
+    ],
+  },
+  {
     id: 'mteb',
     kind: 'Open source',
     title: 'Contributor, MTEB',
     org: 'embeddings-benchmark/mteb',
     period: 'November 2026',
     summary:
-      'MTEB is the benchmark used to compare text embedding models. I have 7 pull requests merged: 6 in the benchmark itself and 1 in its leaderboard site. Five of them fix bugs I found myself, each with regression tests.',
+      'MTEB is the benchmark used to compare text embedding models. I have 8 pull requests merged: 7 in the benchmark itself and 1 in its leaderboard site. Six of them fix bugs I found myself, each with regression tests. I am listed as a co-author in the MTEB 2.27.28 release.',
     points: [
+      'Partly evaluated models looking complete (#6027): the results table and the leaderboard\'s per-language table averaged only the parts a model had run, so a partial run got a full-looking score. Those tasks now count as missing. This fix shipped in release 2.27.28 with me as co-author.',
       'Failed runs saved as finished (#5972): when a subtask failed, the aggregate result was cached with an empty score, so later runs skipped the work and reported no error. Failed aggregates are no longer saved, and cached empty scores are recomputed.',
       'Runs that crashed (#5956): choosing evaluation splits replaced a task\'s splits instead of filtering them, so a task without that split stopped the whole run. 129 of 938 English tasks have no test split.',
       'Wrong scores and ranks (#6001, #6007): a model\'s default run and its experiments overwrote each other\'s scores and shared one leaderboard rank. They are now scored and ranked separately.',
@@ -122,6 +142,7 @@ export const experience: ExperienceItem[] = [
     links: [
       { label: 'Merged pull requests', href: 'https://github.com/embeddings-benchmark/mteb/pulls?q=is%3Apr+author%3AAarushShetty346+is%3Amerged' },
       { label: 'Leaderboard #50', href: 'https://github.com/embeddings-benchmark/leaderboard-frontend/pull/50' },
+      { label: 'Release 2.27.28 (co-author)', href: 'https://github.com/embeddings-benchmark/mteb/releases/tag/2.27.28' },
     ],
   },
   {
@@ -129,14 +150,15 @@ export const experience: ExperienceItem[] = [
     kind: 'Open source',
     title: 'Contributor, Checkstyle',
     org: 'checkstyle/checkstyle',
-    period: 'November 2026',
+    period: 'November to December 2026',
     summary:
-      'Checkstyle is a widely used Java static analysis tool. I have 12 pull requests merged by the lead maintainer, all on the test suite: 10 for the file-size issue and 2 for the XPath tests.',
+      'Checkstyle is a widely used Java static analysis tool. I have 12 pull requests merged by the lead maintainer, all on the test suite: 10 for the file-size issue and 2 for the XPath tests. One more is merged in sevntu-checkstyle, its sister project.',
     points: [
       'Brought 33 oversized test inputs under the project\'s 120-line limit by trimming or splitting them, keeping every expected violation.',
       'Checked those changes with mutation testing: zero surviving pitest mutants on all 10 file-size pull requests (#11163).',
       'Migrated two XPath regression test classes to the inline-config test style.',
       'For the parser tests, checked that every syntax-tree node from the old inputs is still parsed after the split.',
+      'Fixed a Javadoc summary in sevntu-checkstyle (#1198) so it passes the stricter Javadoc check from my open Checkstyle pull request.',
     ],
     tags: ['Java', 'Testing', 'Mutation testing'],
     links: [
@@ -144,6 +166,7 @@ export const experience: ExperienceItem[] = [
       // GitHub shows these two as closed: the maintainer merged them onto master by hand.
       { label: '#22674 (merged by hand)', href: 'https://github.com/checkstyle/checkstyle/pull/22674' },
       { label: '#22727 (merged by hand)', href: 'https://github.com/checkstyle/checkstyle/pull/22727' },
+      { label: 'sevntu #1198', href: 'https://github.com/sevntu-checkstyle/sevntu.checkstyle/pull/1198' },
     ],
   },
 ]
