@@ -129,9 +129,9 @@ export const experience: ExperienceItem[] = [
     org: 'embeddings-benchmark/mteb',
     period: 'November 2026',
     summary:
-      'MTEB is the benchmark used to compare text embedding models. I have 8 pull requests merged: 7 in the benchmark itself and 1 in its leaderboard site. Six of them fix bugs I found myself, each with regression tests. I am listed as a co-author in the MTEB 2.27.28 release.',
+      'MTEB is the benchmark used to compare text embedding models. I have 8 pull requests merged: 7 in the benchmark itself and 1 in its leaderboard site. Six of them fix bugs I found myself, each with regression tests. My fixes went out in 6 MTEB releases, from 2.27.3 to 2.27.28.',
     points: [
-      'Partly evaluated models looking complete (#6027): the results table and the leaderboard\'s per-language table averaged only the parts a model had run, so a partial run got a full-looking score. Those tasks now count as missing. This fix shipped in release 2.27.28 with me as co-author.',
+      'Partly evaluated models looking complete (#6027): the results table and the leaderboard\'s per-language table averaged only the parts a model had run, so a partial run got a full-looking score. Those tasks now count as missing. This fix shipped in release 2.27.28.',
       'Failed runs saved as finished (#5972): when a subtask failed, the aggregate result was cached with an empty score, so later runs skipped the work and reported no error. Failed aggregates are no longer saved, and cached empty scores are recomputed.',
       'Runs that crashed (#5956): choosing evaluation splits replaced a task\'s splits instead of filtering them, so a task without that split stopped the whole run. 129 of 938 English tasks have no test split.',
       'Wrong scores and ranks (#6001, #6007): a model\'s default run and its experiments overwrote each other\'s scores and shared one leaderboard rank. They are now scored and ranked separately.',
@@ -142,7 +142,7 @@ export const experience: ExperienceItem[] = [
     links: [
       { label: 'Merged pull requests', href: 'https://github.com/embeddings-benchmark/mteb/pulls?q=is%3Apr+author%3AAarushShetty346+is%3Amerged' },
       { label: 'Leaderboard #50', href: 'https://github.com/embeddings-benchmark/leaderboard-frontend/pull/50' },
-      { label: 'Release 2.27.28 (co-author)', href: 'https://github.com/embeddings-benchmark/mteb/releases/tag/2.27.28' },
+      { label: 'Fixes shipped in 6 releases', href: 'https://github.com/embeddings-benchmark/mteb/releases' },
     ],
   },
   {
